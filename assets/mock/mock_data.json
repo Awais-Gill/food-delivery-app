@@ -1,0 +1,259 @@
+{
+  "categories": ["All", "Burgers", "Pizza", "Sushi", "Bowls", "Desserts"],
+  "promos": [
+    {
+      "id": "p1",
+      "title": "30% OFF First Order",
+      "subtitle": "Use code WELCOME30 at checkout",
+      "code": "WELCOME30",
+      "discountPercent": 30
+    },
+    {
+      "id": "p2",
+      "title": "Free Delivery Weekend",
+      "subtitle": "On orders above €15",
+      "code": "FREEDEL",
+      "discountPercent": 15
+    },
+    {
+      "id": "p3",
+      "title": "20% OFF Pizza & Sushi",
+      "subtitle": "Valid on selected evening orders with code FEAST20",
+      "code": "FEAST20",
+      "discountPercent": 20
+    },
+    {
+      "id": "p4",
+      "title": "Sweet Treat 10% OFF",
+      "subtitle": "Apply SWEET10 on desserts and bowls",
+      "code": "SWEET10",
+      "discountPercent": 10
+    }
+  ],
+  "restaurants": [
+    {
+      "id": "r1",
+      "name": "Smash & Stack",
+      "cuisine": "Burgers • American",
+      "rating": 4.8,
+      "reviewCount": 340,
+      "deliveryTime": "20-30 min",
+      "deliveryFee": 1.99,
+      "priceLevel": 2,
+      "isPureVeg": false,
+      "imageUrl": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800",
+      "menuCategories": ["Burgers", "Sides", "Drinks"]
+    },
+    {
+      "id": "r2",
+      "name": "Green Bowl Kitchen",
+      "cuisine": "Healthy • Bowls • Salads",
+      "rating": 4.6,
+      "reviewCount": 215,
+      "deliveryTime": "25-35 min",
+      "deliveryFee": 0.0,
+      "priceLevel": 2,
+      "isPureVeg": true,
+      "imageUrl": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800",
+      "menuCategories": ["Bowls", "Desserts"]
+    },
+    {
+      "id": "r3",
+      "name": "Forno Napoli",
+      "cuisine": "Pizza • Italian",
+      "rating": 4.9,
+      "reviewCount": 512,
+      "deliveryTime": "25-40 min",
+      "deliveryFee": 2.49,
+      "priceLevel": 2,
+      "isPureVeg": false,
+      "imageUrl": "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800",
+      "menuCategories": ["Pizza", "Desserts"]
+    },
+    {
+      "id": "r4",
+      "name": "Kuro Roll Bar",
+      "cuisine": "Sushi • Japanese",
+      "rating": 4.7,
+      "reviewCount": 289,
+      "deliveryTime": "30-45 min",
+      "deliveryFee": 2.99,
+      "priceLevel": 3,
+      "isPureVeg": false,
+      "imageUrl": "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=800",
+      "menuCategories": ["Sushi", "Bowls"]
+    },
+    {
+      "id": "r5",
+      "name": "Dolce & Crème",
+      "cuisine": "Desserts • Bakery • Café",
+      "rating": 4.5,
+      "reviewCount": 178,
+      "deliveryTime": "15-25 min",
+      "deliveryFee": 1.49,
+      "priceLevel": 1,
+      "isPureVeg": true,
+      "imageUrl": "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=800",
+      "menuCategories": ["Desserts"]
+    }
+  ],
+  "foods": [
+    {
+      "id": "f1",
+      "restaurantId": "r1",
+      "name": "Double Truffle Smash",
+      "description": "Two aged beef patties, gruyère cheese, caramelized onions, truffle aioli on brioche.",
+      "basePrice": 11.50,
+      "imageUrl": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600",
+      "category": "Burgers",
+      "isVeg": false,
+      "isPopular": true,
+      "rating": 4.9,
+      "sizes": [
+        { "id": "s_reg", "name": "Single", "priceDelta": 0.0 },
+        { "id": "s_dbl", "name": "Double", "priceDelta": 3.0 }
+      ],
+      "addons": [
+        { "id": "a_cheese", "name": "Extra Gruyère", "priceDelta": 1.50 },
+        { "id": "a_fries", "name": "Rosemary Fries", "priceDelta": 2.50 }
+      ]
+    },
+    {
+      "id": "f2",
+      "restaurantId": "r2",
+      "name": "Crispy Tofu Buddha Bowl",
+      "description": "Warm quinoa, roasted sweet potato, avocado, edamame, sesame ginger dressing.",
+      "basePrice": 10.90,
+      "imageUrl": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600",
+      "category": "Bowls",
+      "isVeg": true,
+      "isPopular": true,
+      "rating": 4.7,
+      "sizes": [
+        { "id": "s_reg", "name": "Regular", "priceDelta": 0.0 },
+        { "id": "s_lrg", "name": "Large", "priceDelta": 2.50 }
+      ],
+      "addons": [
+        { "id": "a_avo", "name": "Extra Avocado", "priceDelta": 1.80 },
+        { "id": "a_tofu", "name": "Extra Crispy Tofu", "priceDelta": 2.20 }
+      ]
+    },
+    {
+      "id": "f3",
+      "restaurantId": "r3",
+      "name": "Margherita Classica",
+      "description": "San Marzano tomato sauce, fresh fior di latte mozzarella, sweet basil, extra virgin olive oil.",
+      "basePrice": 9.90,
+      "imageUrl": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600",
+      "category": "Pizza",
+      "isVeg": true,
+      "isPopular": true,
+      "rating": 4.8,
+      "sizes": [
+        { "id": "s_28", "name": "28 cm", "priceDelta": 0.0 },
+        { "id": "s_33", "name": "33 cm", "priceDelta": 3.50 }
+      ],
+      "addons": [
+        { "id": "a_mozz", "name": "Buffalo Mozzarella", "priceDelta": 2.0 },
+        { "id": "a_chili", "name": "Spicy Chili Oil", "priceDelta": 0.80 }
+      ]
+    },
+    {
+      "id": "f4",
+      "restaurantId": "r3",
+      "name": "Diavola Piccante",
+      "description": "Spicy salami, fior di latte, roasted red peppers, and oregano on wood-fired dough.",
+      "basePrice": 12.40,
+      "imageUrl": "https://images.unsplash.com/photo-1628840042765-356cda07504e?w=600",
+      "category": "Pizza",
+      "isVeg": false,
+      "isPopular": false,
+      "rating": 4.7,
+      "sizes": [
+        { "id": "s_28", "name": "28 cm", "priceDelta": 0.0 },
+        { "id": "s_33", "name": "33 cm", "priceDelta": 3.80 }
+      ],
+      "addons": [
+        { "id": "a_jalapeno", "name": "Jalapeños", "priceDelta": 1.0 },
+        { "id": "a_dip", "name": "Garlic Herb Dip", "priceDelta": 1.20 }
+      ]
+    },
+    {
+      "id": "f5",
+      "restaurantId": "r4",
+      "name": "Salmon Avocado Roll Box",
+      "description": "8 pieces of fresh Norwegian salmon, creamy avocado, cucumber, toasted sesame, soy & ginger.",
+      "basePrice": 13.50,
+      "imageUrl": "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=600",
+      "category": "Sushi",
+      "isVeg": false,
+      "isPopular": true,
+      "rating": 4.9,
+      "sizes": [
+        { "id": "s_8", "name": "8 pcs", "priceDelta": 0.0 },
+        { "id": "s_16", "name": "16 pcs", "priceDelta": 9.50 }
+      ],
+      "addons": [
+        { "id": "a_wasabi", "name": "Extra Wasabi & Ginger", "priceDelta": 0.90 },
+        { "id": "a_edamame", "name": "Steamed Edamame", "priceDelta": 3.20 }
+      ]
+    },
+    {
+      "id": "f6",
+      "restaurantId": "r4",
+      "name": "Veggie Tempura Bowl",
+      "description": "Sushi rice topped with crispy sweet potato & zucchini tempura, wakame salad, ponzu glaze.",
+      "basePrice": 11.20,
+      "imageUrl": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600",
+      "category": "Bowls",
+      "isVeg": true,
+      "isPopular": false,
+      "rating": 4.6,
+      "sizes": [
+        { "id": "s_reg", "name": "Regular", "priceDelta": 0.0 },
+        { "id": "s_lrg", "name": "Large", "priceDelta": 2.40 }
+      ],
+      "addons": [
+        { "id": "a_ponzu", "name": "Extra Ponzu Sauce", "priceDelta": 0.70 }
+      ]
+    },
+    {
+      "id": "f7",
+      "restaurantId": "r5",
+      "name": "Belgian Chocolate Donut",
+      "description": "Soft glazed yeast donut dipped in dark Belgian chocolate with roasted hazelnut crunch.",
+      "basePrice": 3.80,
+      "imageUrl": "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600",
+      "category": "Desserts",
+      "isVeg": true,
+      "isPopular": true,
+      "rating": 4.7,
+      "sizes": [
+        { "id": "s_1", "name": "1 Piece", "priceDelta": 0.0 },
+        { "id": "s_4", "name": "Box of 4", "priceDelta": 9.90 }
+      ],
+      "addons": [
+        { "id": "a_caramel", "name": "Salted Caramel Drizzle", "priceDelta": 0.85 }
+      ]
+    },
+    {
+      "id": "f8",
+      "restaurantId": "r1",
+      "name": "Crispy Chickpea Burger",
+      "description": "Spiced chickpea patty, pickled red cabbage, tahini yogurt sauce, crisp lettuce on toasted bun.",
+      "basePrice": 9.80,
+      "imageUrl": "https://images.unsplash.com/photo-1550547660-d9450f859349?w=600",
+      "category": "Burgers",
+      "isVeg": true,
+      "isPopular": false,
+      "rating": 4.5,
+      "sizes": [
+        { "id": "s_reg", "name": "Single", "priceDelta": 0.0 },
+        { "id": "s_dbl", "name": "Double", "priceDelta": 2.80 }
+      ],
+      "addons": [
+        { "id": "a_fries", "name": "Rosemary Fries", "priceDelta": 2.50 }
+      ]
+    }
+  ]
+}
