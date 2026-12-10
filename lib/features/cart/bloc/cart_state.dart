@@ -48,7 +48,7 @@ class CartState extends Equatable {
       case 'SWEET10':
         return subtotal * 0.10;
       case 'FREEDEL':
-        return _rawDeliveryFee;
+        return 0.0;
       default:
         return 0.0;
     }

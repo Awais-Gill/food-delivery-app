@@ -8,7 +8,6 @@ Future<void> confirmAndLogout(
   VoidCallback? onBeforeLogout,
 }) async {
   final strings = AppStrings.of(context);
-
   final confirmed = await showDialog<bool>(
     context: context,
     builder: (dialogContext) => AlertDialog(

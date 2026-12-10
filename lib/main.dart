@@ -15,6 +15,3 @@ Future<void> main() async {
 
   runApp(const FoodOrderingApp());
 }
-// TODO: fix delivery address while checkout
-
-// tree "C:\Users\Asif Computer\Documents\flutter projects\food_delivery_app\lib" /F /A > "%USERPROFILE%\Desktop\folder_structure.txt"

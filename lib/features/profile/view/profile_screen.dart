@@ -1,3 +1,5 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:food_delivery_app/app/global_cubits.dart';
 import 'package:food_delivery_app/core/app_strings.dart';
 import 'package:food_delivery_app/features/navigation/view/app_drawer.dart';
 import 'package:go_router/go_router.dart';
@@ -167,8 +169,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           const SizedBox(height: 20),
           OutlinedButton.icon(
             onPressed: () {
-              // Apne AuthCubit ke method ke mutabiq call karein (e.g. context.read<AuthCubit>().logout())
-              context.go('/login');
+              context.read<AuthCubit>().logout();
             },
             icon: const Icon(Icons.logout),
             label: Text(strings.logout),
