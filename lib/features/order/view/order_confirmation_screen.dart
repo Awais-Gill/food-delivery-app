@@ -17,7 +17,8 @@ class OrderConfirmationScreen extends StatefulWidget {
 }
 
 class _OrderConfirmationScreenState extends State<OrderConfirmationScreen> {
-  static const int _secondsPerStep = 60; // Har 8 seconds mein agla status
+  // Seconds before the simulated order status moves to the next step.
+  static const int _secondsPerStep = 60;
   // todo: estimated time count down
 
   late OrderStatus _currentStatus;
@@ -106,6 +107,16 @@ class _OrderConfirmationScreenState extends State<OrderConfirmationScreen> {
       case OrderStatus.delivered:
         return Icons.check_circle_rounded;
     }
+  }
+
+  Widget _summaryRow(String label, String value, {TextStyle? style}) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Expanded(child: Text(label, style: style)),
+        Text(value, style: style),
+      ],
+    );
   }
 
   @override
@@ -254,25 +265,78 @@ class _OrderConfirmationScreenState extends State<OrderConfirmationScreen> {
           ),
           const SizedBox(height: 14),
 
-          // Restaurants
-          ...widget.order.restaurants.map(
-            (restaurant) => Card(
+          // One card per restaurant: ETA, its items, its subtotal and fee.
+          ...widget.order.restaurants.map((restaurant) {
+            final items = widget.order.items
+                .where((i) => i.food.restaurantId == restaurant.id)
+                .toList();
+            final restaurantSubtotal =
+                items.fold<double>(0.0, (sum, i) => sum + i.totalPrice);
+            final fee = widget.order.promoCode == 'FREEDEL'
+                ? 0.0
+                : restaurant.deliveryFee;
+
+            return Card(
               margin: const EdgeInsets.only(bottom: 10),
-              child: ListTile(
-                leading: const Icon(Icons.storefront),
-                title: Text(
-                  restaurant.name,
-                  style: const TextStyle(fontWeight: FontWeight.bold),
-                ),
-                subtitle: Text(
-                  'Estimated delivery: ${restaurant.deliveryTime}',
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        const Icon(Icons.storefront),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                restaurant.name,
+                                style: textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              Text(
+                                'Estimated delivery: ${restaurant.deliveryTime}',
+                                style: textTheme.bodySmall?.copyWith(
+                                  color: colorScheme.onSurfaceVariant,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    const Divider(height: 24),
+                    ...items.map(
+                      (item) => Padding(
+                        padding: const EdgeInsets.only(bottom: 8),
+                        child: _summaryRow(
+                          '${item.quantity}x ${item.food.name}'
+                          '${item.selectedSize != null ? ' (${item.selectedSize!.name})' : ''}',
+                          '€${item.totalPrice.toStringAsFixed(2)}',
+                        ),
+                      ),
+                    ),
+                    const Divider(height: 20),
+                    _summaryRow(
+                      'Subtotal',
+                      '€${restaurantSubtotal.toStringAsFixed(2)}',
+                    ),
+                    const SizedBox(height: 6),
+                    _summaryRow(
+                      'Delivery',
+                      fee == 0 ? 'Free' : '€${fee.toStringAsFixed(2)}',
+                    ),
+                  ],
                 ),
               ),
-            ),
-          ),
+            );
+          }),
           const SizedBox(height: 4),
 
-          // Order Summary
+          // Order Summary (grand totals)
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -286,71 +350,32 @@ class _OrderConfirmationScreenState extends State<OrderConfirmationScreen> {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  ...widget.order.items.map(
-                    (item) => Padding(
-                      padding: const EdgeInsets.only(bottom: 8),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Expanded(
-                            child: Text(
-                              '${item.quantity}x ${item.food.name}'
-                              '${item.selectedSize != null ? ' (${item.selectedSize!.name})' : ''}',
-                            ),
-                          ),
-                          Text('€${item.totalPrice.toStringAsFixed(2)}'),
-                        ],
-                      ),
-                    ),
-                  ),
-                  const Divider(height: 20),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const Text('Subtotal'),
-                      Text('€${widget.order.subtotal.toStringAsFixed(2)}'),
-                    ],
+                  _summaryRow(
+                    'Subtotal',
+                    '€${widget.order.subtotal.toStringAsFixed(2)}',
                   ),
                   const SizedBox(height: 6),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const Text('Delivery Fee'),
-                      Text(
-                        widget.order.deliveryFee == 0
-                            ? 'Free'
-                            : '€${widget.order.deliveryFee.toStringAsFixed(2)}',
-                      ),
-                    ],
+                  _summaryRow(
+                    'Delivery Fee',
+                    widget.order.deliveryFee == 0
+                        ? 'Free'
+                        : '€${widget.order.deliveryFee.toStringAsFixed(2)}',
                   ),
                   if (widget.order.discount > 0) ...[
                     const SizedBox(height: 6),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text('Discount (${widget.order.promoCode ?? ''})'),
-                        Text('-€${widget.order.discount.toStringAsFixed(2)}'),
-                      ],
+                    _summaryRow(
+                      'Discount (${widget.order.promoCode ?? ''})',
+                      '-€${widget.order.discount.toStringAsFixed(2)}',
                     ),
                   ],
                   const Divider(height: 20),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        'Total Paid',
-                        style: textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      Text(
-                        '€${widget.order.total.toStringAsFixed(2)}',
-                        style: textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: colorScheme.primary,
-                        ),
-                      ),
-                    ],
+                  _summaryRow(
+                    'Total Paid',
+                    '€${widget.order.total.toStringAsFixed(2)}',
+                    style: textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: colorScheme.primary,
+                    ),
                   ),
                 ],
               ),

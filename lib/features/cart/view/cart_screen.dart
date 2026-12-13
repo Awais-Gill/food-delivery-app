@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:food_delivery_app/data/models/cart_item.dart';
+import 'package:food_delivery_app/data/models/restaurant.dart';
 import 'package:food_delivery_app/features/cart/bloc/cart_bloc.dart';
 import 'package:food_delivery_app/features/cart/bloc/cart_event.dart';
 import 'package:food_delivery_app/features/cart/bloc/cart_state.dart';
@@ -69,8 +71,6 @@ class _CartScreenState extends State<CartScreen> {
           );
         }
 
-        final restaurantList = state.restaurants.values.toList();
-
         return Scaffold(
           appBar: AppBar(
             title: const Text('Your Cart'),
@@ -85,108 +85,19 @@ class _CartScreenState extends State<CartScreen> {
           body: ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              ...restaurantList.map(
-                (restaurant) => Card(
-                  margin: const EdgeInsets.only(bottom: 8),
-                  child: ListTile(
-                    leading: const Icon(Icons.storefront),
-                    title: Text(
-                      restaurant.name,
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                    subtitle: Text(
-                      'Delivery in ${restaurant.deliveryTime} • '
-                      '${restaurant.deliveryFee == 0 ? 'Free' : '€${restaurant.deliveryFee.toStringAsFixed(2)}'}',
-                    ),
-                    trailing: TextButton(
-                      onPressed: () =>
-                          context.push('/restaurant/${restaurant.id}'),
-                      child: const Text('Add more'),
-                    ),
-                  ),
+              // One section per restaurant that still has items in the cart.
+              for (final entry in state.itemsByRestaurant.entries) ...[
+                _RestaurantHeader(
+                  restaurant: state.restaurants[entry.key],
+                  deliveryFee: state.deliveryFeeFor(entry.key),
                 ),
-              ),
-              const SizedBox(height: 8),
-              ...state.items.map((item) {
-                final details = <String>[
-                  if (item.selectedSize != null) item.selectedSize!.name,
-                  ...item.selectedAddons.map((a) => '+ ${a.name}'),
-                ].join(' • ');
-
-                return Card(
-                  margin: const EdgeInsets.only(bottom: 10),
-                  child: Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                item.food.name,
-                                style: textTheme.titleMedium?.copyWith(
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              if (details.isNotEmpty) ...[
-                                const SizedBox(height: 4),
-                                Text(
-                                  details,
-                                  style: textTheme.bodySmall?.copyWith(
-                                    color: colorScheme.onSurfaceVariant,
-                                  ),
-                                ),
-                              ],
-                              const SizedBox(height: 6),
-                              Text(
-                                '€${item.totalPrice.toStringAsFixed(2)}',
-                                style: textTheme.titleSmall?.copyWith(
-                                  color: colorScheme.primary,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        Row(
-                          children: [
-                            IconButton(
-                              onPressed: () => context.read<CartBloc>().add(
-                                    UpdateCartItemQuantity(
-                                      uniqueKey: item.uniqueKey,
-                                      quantity: item.quantity - 1,
-                                    ),
-                                  ),
-                              icon: Icon(
-                                item.quantity == 1
-                                    ? Icons.delete_outline
-                                    : Icons.remove_circle_outline,
-                              ),
-                            ),
-                            Text(
-                              '${item.quantity}',
-                              style: textTheme.titleMedium?.copyWith(
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            IconButton(
-                              onPressed: () => context.read<CartBloc>().add(
-                                    UpdateCartItemQuantity(
-                                      uniqueKey: item.uniqueKey,
-                                      quantity: item.quantity + 1,
-                                    ),
-                                  ),
-                              icon: const Icon(Icons.add_circle_outline),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                );
-              }),
-              const SizedBox(height: 8),
+                ...entry.value.map((item) => _CartItemCard(item: item)),
+                _PriceRow(
+                  label: 'Subtotal',
+                  value: '€${state.subtotalFor(entry.key).toStringAsFixed(2)}',
+                ),
+                const SizedBox(height: 20),
+              ],
               Row(
                 children: [
                   Expanded(
@@ -261,6 +172,130 @@ class _CartScreenState extends State<CartScreen> {
           ),
         );
       },
+    );
+  }
+}
+
+class _RestaurantHeader extends StatelessWidget {
+  final Restaurant? restaurant;
+  final double deliveryFee;
+
+  const _RestaurantHeader({
+    required this.restaurant,
+    required this.deliveryFee,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final r = restaurant;
+    return Card(
+      margin: const EdgeInsets.only(bottom: 8),
+      child: ListTile(
+        leading: const Icon(Icons.storefront),
+        title: Text(
+          r?.name ?? 'Restaurant',
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
+        subtitle: Text(
+          'Delivery in ${r?.deliveryTime ?? '-'} • '
+          '${deliveryFee == 0 ? 'Free' : '€${deliveryFee.toStringAsFixed(2)}'}',
+        ),
+        trailing: r == null
+            ? null
+            : TextButton(
+                onPressed: () => context.push('/restaurant/${r.id}'),
+                child: const Text('Add more'),
+              ),
+      ),
+    );
+  }
+}
+
+class _CartItemCard extends StatelessWidget {
+  final CartItem item;
+
+  const _CartItemCard({required this.item});
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    final details = <String>[
+      if (item.selectedSize != null) item.selectedSize!.name,
+      ...item.selectedAddons.map((a) => '+ ${a.name}'),
+    ].join(' • ');
+
+    return Card(
+      margin: const EdgeInsets.only(bottom: 10),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    item.food.name,
+                    style: textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  if (details.isNotEmpty) ...[
+                    const SizedBox(height: 4),
+                    Text(
+                      details,
+                      style: textTheme.bodySmall?.copyWith(
+                        color: colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                  const SizedBox(height: 6),
+                  Text(
+                    '€${item.totalPrice.toStringAsFixed(2)}',
+                    style: textTheme.titleSmall?.copyWith(
+                      color: colorScheme.primary,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Row(
+              children: [
+                IconButton(
+                  onPressed: () => context.read<CartBloc>().add(
+                        UpdateCartItemQuantity(
+                          uniqueKey: item.uniqueKey,
+                          quantity: item.quantity - 1,
+                        ),
+                      ),
+                  icon: Icon(
+                    item.quantity == 1
+                        ? Icons.delete_outline
+                        : Icons.remove_circle_outline,
+                  ),
+                ),
+                Text(
+                  '${item.quantity}',
+                  style: textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                IconButton(
+                  onPressed: () => context.read<CartBloc>().add(
+                        UpdateCartItemQuantity(
+                          uniqueKey: item.uniqueKey,
+                          quantity: item.quantity + 1,
+                        ),
+                      ),
+                  icon: const Icon(Icons.add_circle_outline),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

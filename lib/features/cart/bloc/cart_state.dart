@@ -59,6 +59,25 @@ class CartState extends Equatable {
     return raw < 0 ? 0.0 : raw;
   }
 
+  /// Cart items grouped by the restaurant they belong to.
+  Map<String, List<CartItem>> get itemsByRestaurant {
+    final map = <String, List<CartItem>>{};
+    for (final item in items) {
+      map.putIfAbsent(item.food.restaurantId, () => []).add(item);
+    }
+    return map;
+  }
+
+  /// Sum of item prices for one restaurant.
+  double subtotalFor(String restaurantId) =>
+      (itemsByRestaurant[restaurantId] ?? const <CartItem>[])
+          .fold<double>(0.0, (sum, i) => sum + i.totalPrice);
+
+  /// Delivery fee for one restaurant (zero when FREEDEL is applied).
+  double deliveryFeeFor(String restaurantId) => promoCode == 'FREEDEL'
+      ? 0.0
+      : (restaurants[restaurantId]?.deliveryFee ?? 0.0);
+
   CartState copyWith({
     Map<String, Restaurant>? restaurants,
     List<CartItem>? items,
