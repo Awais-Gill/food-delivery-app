@@ -22,6 +22,7 @@ import 'package:food_delivery_app/features/order/view/checkout_screen.dart';
 import 'package:food_delivery_app/features/order/view/order_confirmation_screen.dart';
 import 'package:food_delivery_app/features/order/view/orders_history_screen.dart';
 import 'package:food_delivery_app/features/profile/view/profile_screen.dart';
+import 'package:food_delivery_app/features/search/view/search_screen.dart';
 import 'package:food_delivery_app/features/splash/view/splash_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
@@ -125,7 +126,7 @@ class AppRouter {
       GoRoute(
         path: '/search',
         builder: (context, state) =>
-            const _PlaceholderScreen('Search & Filter'),
+            const SearchScreen(),
       ),
       GoRoute(
         path: '/restaurant/:id',
