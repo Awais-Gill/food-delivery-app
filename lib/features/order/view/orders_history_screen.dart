@@ -88,7 +88,9 @@ class _OrdersHistoryScreenState extends State<OrdersHistoryScreen> {
       body: BlocBuilder<OrdersCubit, OrdersState>(
         builder: (context, ordersState) {
           final sourceOrders = widget.orders ?? ordersState.orders;
-          final visibleOrders = _applyFilter(sourceOrders);
+          // Copy before sorting so the cubit's own list is never mutated.
+          final visibleOrders = List<Order>.of(_applyFilter(sourceOrders))
+            ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
 
           return Column(
             children: [
@@ -141,8 +143,8 @@ class _OrdersHistoryScreenState extends State<OrdersHistoryScreen> {
                         itemCount: visibleOrders.length,
                         itemBuilder: (context, index) {
                           final order = visibleOrders[index];
-                          final isDelivered =
-                              order.status == OrderStatus.delivered;
+                          final status = order.status;
+                          final isDelivered = status == OrderStatus.delivered;
                           final restaurantNames = order.restaurants.isEmpty
                               ? (strings.isGerman
                                     ? 'Ausgewählte Restaurants'
@@ -182,7 +184,7 @@ class _OrdersHistoryScreenState extends State<OrdersHistoryScreen> {
                                               ? colorScheme.secondaryContainer
                                               : colorScheme.primaryContainer,
                                           label: Text(
-                                            _statusText(order.status, strings),
+                                            _statusText(status, strings),
                                             style: textTheme.labelSmall?.copyWith(
                                               fontWeight: FontWeight.w600,
                                               color: isDelivered
