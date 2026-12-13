@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:food_delivery_app/core/app_strings.dart';
 import 'package:food_delivery_app/data/models/order.dart';
+import 'package:food_delivery_app/data/models/restaurant.dart';
 import 'package:food_delivery_app/features/cart/bloc/cart_bloc.dart';
 import 'package:food_delivery_app/features/cart/bloc/cart_event.dart';
 import 'package:food_delivery_app/features/cart/bloc/cart_state.dart';
@@ -45,7 +46,10 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
 
     final order = Order(
       id: DateTime.now().millisecondsSinceEpoch.toString().substring(7),
-      restaurants: cartState.restaurants.values.toList(),
+      restaurants: cartState.itemsByRestaurant.keys
+          .map((id) => cartState.restaurants[id])
+          .whereType<Restaurant>()
+          .toList(),
       items: List.of(cartState.items),
       subtotal: cartState.subtotal,
       discount: cartState.discount,
@@ -119,8 +123,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                     labelText: strings.nameLabel,
                     prefixIcon: const Icon(Icons.person_outline),
                   ),
-                  validator: (v) =>
-                      (v == null || v.trim().isEmpty) ? strings.fieldRequired : null,
+                  validator: (v) => (v == null || v.trim().isEmpty)
+                      ? strings.fieldRequired
+                      : null,
                 ),
                 const SizedBox(height: 12),
                 TextFormField(
