@@ -5,7 +5,6 @@ import 'package:food_delivery_app/features/navigation/view/app_drawer.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
 
@@ -150,12 +149,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   onTap: () => context.push('/orders'),
                 ),
                 const Divider(height: 1),
-                ListTile(
-                  leading: const Icon(Icons.favorite_border),
-                  title: Text(strings.favorites),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => context.push('/favorites'),
-                ),
+                // ListTile(
+                //   leading: const Icon(Icons.favorite_border),
+                //   title: Text(strings.favorites),
+                //   trailing: const Icon(Icons.chevron_right),
+                //   onTap: () => context.push('/favorites'),
+                // ),
                 const Divider(height: 1),
                 ListTile(
                   leading: const Icon(Icons.shopping_bag_outlined),

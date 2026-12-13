@@ -24,10 +24,10 @@ class HomeScreen extends StatelessWidget {
       appBar: AppBar(
         title: Text(strings.homeTitle),
         actions: [
-          IconButton(
-            icon: const Icon(Icons.favorite_border),
-            onPressed: () => context.push('/favorites'),
-          ),
+          // IconButton(
+          //   icon: const Icon(Icons.favorite_border),
+          //   onPressed: () => context.push('/favorites'),
+          // ),
           BlocBuilder<CartBloc, CartState>(
             builder: (context, cartState) {
               final count = cartState.totalItemCount;

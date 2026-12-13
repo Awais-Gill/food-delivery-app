@@ -93,11 +93,11 @@ class AppDrawer extends StatelessWidget {
                       );
                     },
                   ),
-                  ListTile(
-                    leading: const Icon(Icons.favorite_border),
-                    title: Text(strings.favorites),
-                    onTap: () => _navigateTo(context, '/favorites'),
-                  ),
+                  // ListTile(
+                  //   leading: const Icon(Icons.favorite_border),
+                  //   title: Text(strings.favorites),
+                  //   onTap: () => _navigateTo(context, '/favorites'),
+                  // ),
                   ListTile(
                     leading: const Icon(Icons.receipt_long_outlined),
                     title: Text(strings.ordersHistory),
